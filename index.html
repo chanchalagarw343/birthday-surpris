@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Birthday Surprise</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Pacifico&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#f8eee5;color:#49333a;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+button{cursor:pointer;border:0;font-family:inherit}
+.paper{max-width:480px;margin:auto;min-height:100vh;padding:22px 18px 50px;background:#fff9f1;position:relative}
+.sticker{display:inline-block;background:#f6b6c8;padding:8px 13px;border-radius:8px;transform:rotate(-4deg);font-size:13px}
+h1,h2{font-family:'Playfair Display',serif}
+h1{font-size:45px;line-height:1.05;margin:18px 0}
+h2{font-size:30px}
+p{line-height:1.7}
+.center{text-align:center}
+.small{font-size:13px;color:#886c75}
+.btn{background:#a73859;color:white;padding:14px 20px;border-radius:30px;font-weight:bold;margin:8px 4px;box-shadow:0 5px 0 #77263e}
+.btn.alt{background:#f3c3d1;color:#603747;box-shadow:0 5px 0 #d58da5}
+.page{display:none;animation:fade .6s}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.hearts{position:fixed;pointer-events:none;inset:0;overflow:hidden;z-index:0}
+.heart{position:absolute;animation:float 7s linear infinite;opacity:.5}
+@keyframes float{0%{transform:translateY(110vh) rotate(0deg)}100%{transform:translateY(-10vh) rotate(360deg)}}
+.cover{border:2px dashed #d9a6b4;border-radius:25px;padding:24px 15px;text-align:center;background:#fff0f3;margin-top:20px}
+.cake{font-size:90px;animation:bounce 2s infinite}
+@keyframes bounce{50%{transform:translateY(-9px)}}
+.scrap{background:#fff;border:1px solid #edd6d1;border-radius:16px;padding:17px;margin:18px 0;box-shadow:3px 5px 0 #efd9ce;transform:rotate(-1deg)}
+.scrap:nth-child(even){transform:rotate(1deg)}
+.polaroid{background:#fff;padding:12px 12px 40px;box-shadow:0 4px 12px #d7b9ac;transform:rotate(2deg);margin:20px auto;max-width:280px}
+.photo{height:260px;background:#f5e4dd;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#916b71;text-align:center}
+.photo img{width:100%;height:100%;object-fit:cover}
+.note{background:#ffe2a9;padding:18px;border-radius:8px;margin:12px 0;transform:rotate(-1deg)}
+.note:nth-child(even){background:#d9eee1;transform:rotate(1deg)}
+.note button{background:none;color:#57394a;font-size:16px;font-weight:bold;width:100%;text-align:left}
+.hidden{display:none}
+.envelope{font-size:100px;cursor:pointer;transition:.4s}
+.envelope:hover{transform:scale(1.1)}
+.quiz button{display:block;width:100%;padding:13px;margin:10px 0;border-radius:12px;background:#f6d5df;color:#543748}
+#letter{background:#fffdf7;padding:20px;border:1px solid #e4c7ae;white-space:pre-wrap;line-height:1.8}
+footer{font-size:12px;text-align:center;margin-top:35px;color:#9d7b83}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<main class="paper">
+
+<section class="page active" id="p1">
+<div class="center">
+<span class="sticker">TOP SECRET ✦</span>
+<div class="cover">
+<p>✦ a little surprise is waiting ✦</p>
+<div style="font-size:65px">🎀 💌 🎀</div>
+<h1>Hey, Birthday Boy!</h1>
+<p>Something silly, sweet and special has been made just for your birthday.</p>
+<button class="btn" onclick="go(2)">Open your surprise →</button>
+</div>
+<p class="small">psst... keep clicking, there's more.</p>
+</div>
+</section>
+
+<section class="page" id="p2">
+<div class="center">
+<span class="sticker">IT'S YOUR DAY!</span>
+<h1>HAPPY<br>BIRTHDAY! 🎂</h1>
+<div class="cake">🎂</div>
+<div class="scrap">
+<p>Today is officially your excuse to eat cake, be dramatic, laugh too much and do absolutely nothing boring.</p>
+<p><b>Birthday privileges are ON.</b></p>
+</div>
+<button class="btn" onclick="go(3)">Next little surprise →</button>
+</div>
+</section>
+
+<section class="page" id="p3">
+<div class="center">
+<span class="sticker">SCRAPBOOK NO. 01</span>
+<h2>One tiny photo moment 📸</h2>
+<div class="polaroid">
+<div class="photo" id="photoBox">
+<span>your favourite<br>photo goes here ✨</span>
+</div>
+<p class="center" style="font-family:Pacifico">the birthday star ⭐</p>
+</div>
+<label class="btn alt" for="photoInput">Add his photo</label>
+<input type="file" id="photoInput" accept="image/*" style="display:none">
+<p class="small">Choose a photo from your phone. It stays in this browser preview.</p>
+<button class="btn" onclick="go(4)">Next →</button>
+</div>
+</section>
+
+<section class="page" id="p4">
+<div class="center">
+<span class="sticker">10 LITTLE NOTES</span>
+<h2>Open the notes ✨</h2>
+<p>Tap each note. No cheating!</p>
+</div>
+<div id="notes"></div>
+<div class="center"><button class="btn" onclick="go(5)">Next →</button></div>
+</section>
+
+<section class="page" id="p5">
+<div class="center">
+<span class="sticker">MINI GAME</span>
+<h2>Birthday quiz 🎮</h2>
+<div class="scrap quiz">
+<p><b>What should a birthday boy get today?</b></p>
+<button onclick="answer('Obviously, all the cake! 🎂')">All the cake</button>
+<button onclick="answer('A day of zero responsibilities 😎')">Zero responsibilities</button>
+<button onclick="answer('Both. Correct answer! 🎉')">Both!</button>
+<div id="quizAnswer"></div>
+</div>
+<button class="btn" onclick="go(6)">Next →</button>
+</div>
+</section>
+
+<section class="page" id="p6">
+<div class="center">
+<span class="sticker">OPEN ME</span>
+<h2>A tiny letter 💌</h2>
+<div class="envelope" onclick="openLetter()">💌</div>
+<p>Tap the envelope to open.</p>
+<div id="letterArea" class="hidden">
+<div id="letter">
+Happy Birthday! 🎂
+
+I hope this new year brings you lots of laughter, good memories, peace and wonderful surprises.
+
+Keep being your funny, unique self. I hope today reminds you how much you are appreciated and how many good things you deserve.
+
+May your wishes come true one by one, and may this year be full of moments that make you genuinely happy.
+
+Have the best birthday! 🎉
+</div>
+</div>
+<button class="btn" onclick="go(7)">One last thing →</button>
+</div>
+</section>
+
+<section class="page" id="p7">
+<div class="center">
+<span class="sticker">THE FINAL PAGE</span>
+<div style="font-size:80px">🎁</div>
+<h1>HAPPY<br>BIRTHDAY!</h1>
+<div class="scrap">
+<p>Another year, another chapter, another hundred reasons to smile.</p>
+<p>Here's to good days, unexpected adventures, laughter and dreams that come true.</p>
+<p style="font-family:Pacifico;font-size:22px">Have a magical day! ✨</p>
+</div>
+<button class="btn" onclick="confetti()">Celebrate again 🎉</button>
+<button class="btn alt" onclick="go(1)">Start over ↺</button>
+</div>
+</section>
+
+<footer>made with ✦ and a little bit of chaos</footer>
+</main>
+
+<script>
+function go(n){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('p'+n).classList.add('active');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+const reasons=[
+"Your sense of humour deserves its own award. 🏆",
+"You make ordinary moments a little more fun. ✨",
+"You have your own wonderfully weird side. 😜",
+"You deserve to be celebrated, today and always. 🎉",
+"You make people smile in your own way. 😊",
+"Your little quirks make you memorable. 💫",
+"You can turn a boring day into a funny story. 😂",
+"You have so many possibilities ahead of you. 🌈",
+"You're one of a kind, never forget that. ⭐",
+"And today is all about YOU. Happy Birthday! 🎂"
+];
+const notes=document.getElementById('notes');
+reasons.forEach((r,i)=>{
+let d=document.createElement('div');d.className='note';
+d.innerHTML='<button onclick="this.nextElementSibling.classList.toggle(\\'hidden\\')">✉ Note '+(i+1)+' — tap to open</button><p class="hidden">'+r+'</p>';
+notes.appendChild(d);
+});
+function answer(t){document.getElementById('quizAnswer').innerHTML='<p>'+t+'</p>';}
+function openLetter(){document.getElementById('letterArea').classList.remove('hidden');}
+document.getElementById('photoInput').addEventListener('change',function(e){
+const f=e.target.files[0];if(!f)return;
+const u=URL.createObjectURL(f);
+document.getElementById('photoBox').innerHTML='<img src="'+u+'" alt="Birthday photo">';
+});
+function confetti(){
+for(let i=0;i<80;i++){
+let el=document.createElement('div');
+el.textContent=['🎉','💗','✨','🎊','⭐'][Math.floor(Math.random()*5)];
+el.style.cssText='position:fixed;left:'+Math.random()*100+'%;top:-30px;font-size:24px;z-index:99;animation:float 4s linear';
+document.body.appendChild(el);setTimeout(()=>el.remove(),4000);
+}
+}
+for(let i=0;i<18;i++){
+let h=document.createElement('div');h.className='heart';h.textContent=['♥','♡','✦'][Math.floor(Math.random()*3)];
+h.style.left=Math.random()*100+'%';h.style.animationDelay=Math.random()*7+'s';h.style.fontSize=(14+Math.random()*22)+'px';h.style.color='#e88ca8';
+document.getElementById('hearts').appendChild(h);
+}
+</script>
+</body>
+  </html>
+  
